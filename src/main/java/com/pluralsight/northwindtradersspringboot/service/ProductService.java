@@ -4,6 +4,7 @@ import com.pluralsight.northwindtradersspringboot.model.Product;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -46,5 +47,18 @@ public class ProductService {
     }
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
+    }
+
+    // find products that match the name entered
+    public List<Product> getProductsByName(String name) {
+        return productRepository.findByName(name);
+    }
+    // find products that belong by the category
+    public List<Product> getProductsByCategory(Long category) {
+        return productRepository.findByCategory(category);
+    }
+    // find products that have the specified price
+    public List<Product> getProductsByPrice(BigDecimal price) {
+        return productRepository.findByPrice(price);
     }
 }
