@@ -7,6 +7,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/categories")
 public class CategoryController {
@@ -20,11 +22,18 @@ public class CategoryController {
 
     // get all categories
     @GetMapping
+    public ResponseEntity<List<Category>> getCategories() {
+        return  ResponseEntity.ok(categoryService.getAllCategories());
+    }
+
+    // find a category using its ID
+    @GetMapping("/{id}")
     public ResponseEntity<Category> getCategoryById(@PathVariable Long id) {
-        return  categoryService.getCategoryById(id)
+        return categoryService.getCategoryById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
     // add a new category
     @PostMapping
     public Category createCategory(@RequestBody Category category) {
