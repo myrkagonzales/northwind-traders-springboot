@@ -5,6 +5,9 @@ import com.pluralsight.northwindtradersspringboot.model.Supplier;
 import com.pluralsight.northwindtradersspringboot.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 public class SupplierService {
 
@@ -15,6 +18,16 @@ public class SupplierService {
         this.supplierRepository = supplierRepository;
     }
     // get all suppliers from the database
+    public List<Supplier> getAllSuppliers() {
+        return supplierRepository.findAll();
+    }
+
+    // find a supplier using it id
+    public Optional<Supplier> getSupplierById(Long id) {
+        return supplierRepository.findById(id);
+
+    }
+
     public Supplier createSupplier(Supplier supplier) {
         return supplierRepository.save(supplier);
     }
