@@ -12,6 +12,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     // find products using name,ID, or price
     List<Product> findByName (String name);
-    List<Product> findByCategory (Long Category);
+    List<Product> findByCategory_CategoryId (Long categoryId);
     List<Product> findByPrice (BigDecimal price);
 }
