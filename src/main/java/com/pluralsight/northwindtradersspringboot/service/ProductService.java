@@ -2,8 +2,10 @@ package com.pluralsight.northwindtradersspringboot.service;
 
 import com.pluralsight.northwindtradersspringboot.model.Category;
 import com.pluralsight.northwindtradersspringboot.model.Product;
+import com.pluralsight.northwindtradersspringboot.model.Supplier;
 import com.pluralsight.northwindtradersspringboot.repository.CategoryRepository;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
+import com.pluralsight.northwindtradersspringboot.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -17,12 +19,15 @@ public class ProductService {
     //creating the property for the repository
     private ProductRepository productRepository;
     private CategoryRepository categoryRepository;
+    private SupplierRepository supplierRepository;
 
     // constructor repository will pass in to
     public ProductService(ProductRepository productRepository,
-                          CategoryRepository categoryRepository) {
+                          CategoryRepository categoryRepository,
+                          SupplierRepository supplierRepository) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.supplierRepository = supplierRepository;
     }
 
 
@@ -39,9 +44,16 @@ public class ProductService {
         Long categoryId = product.getCategory().getCategoryId();
 
         Category category = categoryRepository.findById(categoryId).orElseThrow(
-                () -> new RuntimeException(
-                "Category not found"));
+                () -> new RuntimeException("Category not found"));
         product.setCategory(category);
+
+        Long supplierId = product.getSupplier().getSupplierId();
+
+        Supplier supplier = supplierRepository.findById(supplierId)
+                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+
+        product.setSupplier(supplier);
+
         return productRepository.save(product);
     }
     public Product updateProduct(Long id, Product product) {
@@ -50,10 +62,17 @@ public class ProductService {
 
         // update existing product from data from updated data passed
         existingProduct.setName(product.getName());
+
         Long categoryId = product.getCategory().getCategoryId();
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new RuntimeException("Category not found"));
         existingProduct.setCategory(category);
+
+        Long supplierId = product.getSupplier().getSupplierId();
+        Supplier supplier = supplierRepository.findById(supplierId)
+                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+        existingProduct.setSupplier(supplier);
+
         existingProduct.setPrice(product.getPrice());
 
         // save the existing product with the updates
@@ -71,6 +90,11 @@ public class ProductService {
     public List<Product> getProductsByCategory(Long category) {
         return productRepository.findByCategory_CategoryId(category);
     }
+    //find products that belong to supplier
+    public List<Product> getProductsBySupplier(Long supplier){
+            return productRepository.findBySupplier_SupplierId(supplier);
+    }
+
     // find products that have the specified price
     public List<Product> getProductsByPrice(BigDecimal price) {
         return productRepository.findByPrice(price);

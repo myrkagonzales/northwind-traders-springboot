@@ -1,6 +1,7 @@
 package com.pluralsight.northwindtradersspringboot.repository;
 
 import com.pluralsight.northwindtradersspringboot.model.Product;
+import com.pluralsight.northwindtradersspringboot.model.Supplier;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,4 +16,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByCategory_CategoryId (Long categoryId);
     List<Product> findBySupplier_SupplierId(Long supplierId);
     List<Product> findByPrice (BigDecimal price);
+
+    Long supplier(Supplier supplier);
 }
