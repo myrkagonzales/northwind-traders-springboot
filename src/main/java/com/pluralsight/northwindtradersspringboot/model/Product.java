@@ -20,6 +20,10 @@ public class Product {
     @JoinColumn(name = "CategoryID")
     private Category category;
 
+    @ManyToOne
+    @JoinColumn(name = "SupplierId")
+    private Supplier supplier;
+
     @Column(name = "UnitPrice")
     private BigDecimal price;
 
@@ -45,6 +49,12 @@ public class Product {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+    public Supplier getSupplier() {
+        return supplier;
+    }
+    public void setSupplier(Supplier supplier) {
+        this.supplier = supplier;
     }
 
     public BigDecimal getPrice() {
