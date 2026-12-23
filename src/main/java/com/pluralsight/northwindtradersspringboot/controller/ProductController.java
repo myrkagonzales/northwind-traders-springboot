@@ -69,6 +69,12 @@ public class ProductController {
     public ResponseEntity<List<Product>> getProductByCategory(@PathVariable Long category) {
         return ResponseEntity.ok(productService.getProductsByCategory(category));
     }
+    // find all products that belong to a specific supplier
+    @GetMapping("/supplier/{supplier}")
+    public ResponseEntity<List<Product>> getProductBySupplier(@PathVariable Long supplier) {
+        return ResponseEntity.ok(productService.getProductsBySupplier(supplier));
+    }
+
     //search for products by distinct price
     @GetMapping("/price/{price}")
     public ResponseEntity<List<Product>> getProductsByPrice(@PathVariable BigDecimal price) {
